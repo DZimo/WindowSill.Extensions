@@ -1,8 +1,36 @@
 {
-  "success": false,
-  "error": {
-    "code": 101,
-    "type": "missing_access_key",
-    "info": "You have not supplied an API Access Key. [Required format: access_key=YOUR_ACCESS_KEY]"
+  "success": true,
+  "base": "USD",
+  "date": "2026-12-31",
+  "rates": {
+    "EUR": 0.94473311,
+    "AUD": 1.5427492,
+    "BRL": 5.7177137,
+    "CAD": 1.4433632,
+    "CHF": 0.87000472,
+    "CNY": 6.6665092,
+    "CZK": 23.14974,
+    "DKK": 7.0625413,
+    "GBP": 0.78696268,
+    "HKD": 7.8431743,
+    "HUF": 344.30798,
+    "IDR": 18522.003,
+    "ILS": 3.3779877,
+    "INR": 93.532641,
+    "ISK": 127.53897,
+    "JPY": 162.59802,
+    "KRW": 1328.3514,
+    "MXN": 20.030137,
+    "MYR": 4.1799717,
+    "NOK": 10.007558,
+    "NZD": 1.8728389,
+    "PHP": 64.274917,
+    "PLN": 4.2005668,
+    "RON": 5.0533774,
+    "SEK": 10.606991,
+    "SGD": 1.3031649,
+    "THB": 34.08975,
+    "TRY": 51.8376,
+    "ZAR": 18.076145
   }
 }

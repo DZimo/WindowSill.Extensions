@@ -17,8 +17,8 @@ namespace NotepadBasedCalculator.Core.Core
     [Export(typeof(ICurrencyService))]
     public /*sealed // Don't make it sealed or Moq won't work*/ class CurrencyService : ICurrencyService
     {
-        // Using https://exchangerate.host/
-        private const string LatestRatesUrl = "https://api.exchangerate.host/latest?base=USD&amount=1";
+        // European Central Bank reference rates, hosted by https://allratestoday.com (no API key)
+        private const string LatestRatesUrl = "https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD";
         private const string BaseCurrency = "USD";
 
         private readonly DisposableSempahore _disposableSempahore = new();
@@ -85,8 +85,8 @@ namespace NotepadBasedCalculator.Core.Core
                         && latestRatesResult.Rates is not null)
                     {
                         _lastUpdate = DateTime.Now;
-                        _isoCurrencyRates = latestRatesResult.Rates;
-                        return latestRatesResult.Rates;
+                        _isoCurrencyRates = AddBaseCurrency(latestRatesResult.Rates);
+                        return _isoCurrencyRates;
                     }
 
                     // Failed.
@@ -98,9 +98,20 @@ namespace NotepadBasedCalculator.Core.Core
 
                 // TODO: Should we tell the user that rates may not be up to date?
                 _lastUpdate = DateTime.MinValue;
-                _isoCurrencyRates = LoadEmbeddedExchangeRates()?.Rates;
+                _isoCurrencyRates = AddBaseCurrency(LoadEmbeddedExchangeRates()?.Rates);
                 return _isoCurrencyRates;
             }
+        }
+
+        // The API leaves the base currency out of the rates.
+        private static Dictionary<string, double>? AddBaseCurrency(Dictionary<string, double>? rates)
+        {
+            if (rates is not null)
+            {
+                rates[BaseCurrency] = 1;
+            }
+
+            return rates;
         }
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
